@@ -1,0 +1,466 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&family=JetBrains+Mono:wght@100;200;300;400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 80px;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f0f23 0%, #1a0b2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+  background-attachment: fixed;
+  color: #e2e8f0;
+  font-family: "Poppins", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Custom scrollbar with gradient */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 15, 35, 0.8);
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #ff6b6b, #feca57, #ff9ff3, #54a0ff);
+  border-radius: 10px;
+  border: 2px solid rgba(15, 15, 35, 0.8);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #ff5252, #ffb142, #ff85e4, #4285f4);
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.6);
+}
+
+/* Glassmorphism with warm colors */
+.glass {
+  background: rgba(255, 107, 107, 0.1);
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 107, 107, 0.2);
+}
+
+.glass-dark {
+  background: rgba(15, 15, 35, 0.7);
+  backdrop-filter: blur(30px) saturate(180%);
+  border: 1px solid rgba(255, 107, 107, 0.15);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 107, 107, 0.1),
+    0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+.glass-warm {
+  background: linear-gradient(135deg, 
+    rgba(255, 107, 107, 0.12) 0%,
+    rgba(254, 202, 87, 0.08) 25%,
+    rgba(255, 159, 243, 0.10) 50%,
+    rgba(84, 160, 255, 0.08) 75%,
+    rgba(83, 52, 131, 0.12) 100%);
+  backdrop-filter: blur(25px) saturate(200%);
+  border: 1px solid rgba(255, 107, 107, 0.25);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 15px 40px rgba(255, 107, 107, 0.1),
+    0 0 0 1px rgba(255, 107, 107, 0.05);
+}
+
+/* Advanced glow animations with warm colors */
+@keyframes warmGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 25px rgba(255, 107, 107, 0.5),
+      0 0 50px rgba(254, 202, 87, 0.3),
+      inset 0 0 25px rgba(255, 159, 243, 0.1);
+  }
+  50% {
+    box-shadow: 
+      0 0 50px rgba(255, 107, 107, 0.7),
+      0 0 100px rgba(254, 202, 87, 0.4),
+      inset 0 0 35px rgba(255, 159, 243, 0.15);
+  }
+}
+
+@keyframes pulsateWarm {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.7);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 25px rgba(255, 107, 107, 0);
+  }
+}
+
+.animate-warm-glow {
+  animation: warmGlow 4s ease-in-out infinite;
+}
+
+.animate-pulsate {
+  animation: pulsateWarm 2.5s infinite;
+}
+
+/* Enhanced floating animation */
+@keyframes advancedFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-20px) rotate(2deg);
+  }
+  66% {
+    transform: translateY(-8px) rotate(-2deg);
+  }
+}
+
+.animate-advanced-float {
+  animation: advancedFloat 7s ease-in-out infinite;
+}
+
+/* Cosmic background with warm gradient */
+.cosmic-bg {
+  background: linear-gradient(135deg, #0f0f23 0%, #1a0b2e 25%, #16213e 50%, #0f3460 75%, #533483 100%);
+  background-attachment: fixed;
+  position: relative;
+}
+
+.cosmic-bg::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(254, 202, 87, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(255, 159, 243, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Text effects with warm colors */
+.text-glow {
+  text-shadow: 
+    0 0 8px rgba(255, 107, 107, 0.4),
+    0 0 16px rgba(254, 202, 87, 0.3),
+    0 0 32px rgba(255, 159, 243, 0.1);
+}
+
+.text-electric {
+  background: linear-gradient(
+    45deg,
+    #ff6b6b,
+    #feca57,
+    #ff9ff3,
+    #54a0ff,
+    #5f27cd
+  );
+  background-size: 400% 400%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: electricText 5s ease-in-out infinite;
+}
+
+@keyframes electricText {
+  0%, 100% { background-position: 0% 50%; }
+  25% { background-position: 100% 0%; }
+  50% { background-position: 100% 100%; }
+  75% { background-position: 0% 100%; }
+}
+
+/* Button enhancements with warm gradient */
+.btn-primary {
+  @apply relative overflow-hidden;
+  background: linear-gradient(135deg, #ff6b6b, #feca57, #ff9ff3);
+  border: 1px solid rgba(255, 107, 107, 0.6);
+  box-shadow: 
+    0 6px 20px rgba(255, 107, 107, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #1a1a2e;
+  font-weight: 600;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 
+    0 12px 35px rgba(255, 107, 107, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s;
+}
+
+.btn-primary:hover::before {
+  left: 100%;
+}
+
+.btn-secondary {
+  @apply relative overflow-hidden;
+  background: rgba(255, 107, 107, 0.15);
+  border: 2px solid rgba(255, 107, 107, 0.6);
+  backdrop-filter: blur(15px);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  color: #ff6b6b;
+  font-weight: 500;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 107, 107, 0.25);
+  border-color: rgba(255, 107, 107, 0.9);
+  box-shadow: 0 0 35px rgba(255, 107, 107, 0.4);
+  color: #fff;
+}
+
+/* Card enhancements with warm theme */
+.card-enhanced {
+  @apply relative overflow-hidden;
+  background: linear-gradient(135deg, 
+    rgba(255, 107, 107, 0.08) 0%,
+    rgba(15, 15, 35, 0.85) 30%,
+    rgba(254, 202, 87, 0.06) 60%,
+    rgba(255, 159, 243, 0.08) 100%);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 107, 107, 0.25);
+  box-shadow: 
+    0 25px 45px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 107, 107, 0.15);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-enhanced:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 
+    0 35px 65px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(255, 107, 107, 0.2),
+    inset 0 1px 0 rgba(255, 107, 107, 0.2);
+}
+
+.card-enhanced::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, 
+    rgba(255, 107, 107, 0.15) 0%,
+    transparent 50%,
+    rgba(254, 202, 87, 0.15) 100%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.card-enhanced:hover::before {
+  opacity: 1;
+}
+
+/* Loading animations with warm colors */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 107, 107, 0.3),
+    rgba(254, 202, 87, 0.2),
+    transparent
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2.5s infinite;
+}
+
+/* Accent button with gradient */
+.btn-accent {
+  @apply relative overflow-hidden;
+  background: linear-gradient(135deg, #ff9ff3, #54a0ff, #5f27cd);
+  border: 1px solid rgba(255, 159, 243, 0.5);
+  box-shadow:
+    0 6px 18px rgba(255, 159, 243, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-weight: 600;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-accent:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 12px 30px rgba(255, 159, 243, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Particle effects */
+@keyframes float-particles {
+  0%, 100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+    opacity: 0.7;
+  }
+  33% {
+    transform: translateY(-30px) translateX(10px) rotate(120deg);
+    opacity: 1;
+  }
+  66% {
+    transform: translateY(-15px) translateX(-10px) rotate(240deg);
+    opacity: 0.8;
+  }
+}
+
+.floating-particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: linear-gradient(45deg, #ff6b6b, #feca57);
+  border-radius: 50%;
+  animation: float-particles 8s ease-in-out infinite;
+}
+
+/* Responsive typography */
+@media (max-width: 640px) {
+  .responsive-text-5xl {
+    font-size: 2.8rem;
+    line-height: 1.1;
+  }
+  
+  .responsive-text-4xl {
+    font-size: 2.2rem;
+    line-height: 1.2;
+  }
+}
+
+/* Smooth transitions */
+.transition-smooth {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-bounce {
+  transition: all 0.7s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Utility classes */
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Hover lift utility */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(255, 107, 107, 0.2);
+}
+
+/* Custom CSS variables for the new theme */
+@layer base {
+  :root {
+    --background: 240 23% 9%;
+    --foreground: 210 20% 90%;
+    --card: 240 25% 11%;
+    --card-foreground: 210 20% 90%;
+    --popover: 240 25% 11%;
+    --popover-foreground: 210 20% 90%;
+    --primary: 0 84% 70%;
+    --primary-foreground: 240 23% 9%;
+    --secondary: 240 25% 15%;
+    --secondary-foreground: 210 20% 90%;
+    --muted: 240 25% 15%;
+    --muted-foreground: 240 11% 65%;
+    --accent: 316 84% 70%;
+    --accent-foreground: 240 23% 9%;
+    --accent-secondary: 45 93% 65%;
+    --accent-secondary-foreground: 240 23% 9%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 20% 98%;
+    --border: 240 25% 18%;
+    --input: 240 25% 18%;
+    --ring: 0 84% 70%;
+    --chart-1: 0 84% 70%;
+    --chart-2: 45 93% 65%;
+    --chart-3: 316 84% 70%;
+    --chart-4: 217 91% 70%;
+    --chart-5: 271 84% 70%;
+    --radius: 1rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Simplified color system - Only 3 main colors */
+.text-primary {
+  color: #ff6b6b; /* Coral red - main accent */
+}
+
+.text-secondary {
+  color: #54a0ff; /* Blue - secondary accent */
+}
+
+.text-muted {
+  color: #e2e8f0; /* Light gray - for body text */
+}
+
+.bg-primary {
+  background-color: #ff6b6b;
+}
+
+.bg-secondary {
+  background-color: #54a0ff;
+}
+
+/* Simplified gradient utilities */
+.text-gradient {
+  background: linear-gradient(135deg, #ff6b6b, #54a0ff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-reverse {
+  background: linear-gradient(135deg, #54a0ff, #ff6b6b);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}

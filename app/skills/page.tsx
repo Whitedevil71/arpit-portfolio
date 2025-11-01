@@ -1,0 +1,237 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import type { IconType as RIIconType } from "react-icons";
+import {
+  SiC,
+  SiCplusplus,
+  SiPython,
+  SiJavascript,
+  SiTypescript,
+  SiReact,
+  SiHtml5,
+  SiCss3,
+  SiTailwindcss,
+  SiFramer,
+  SiJquery,
+  SiNodedotjs,
+  SiExpress,
+  SiFlask,
+  SiMongodb,
+  SiTensorflow,
+  SiMediapipe,
+  SiScikitlearn,
+  SiNumpy,
+  SiPandas,
+  SiGit,
+  SiGithub,
+  SiPostman,
+  SiLinux,
+  SiJsonwebtokens,
+  SiSwagger,
+  SiDocker,
+} from "react-icons/si";
+import { FaAws } from "react-icons/fa";
+import { SiNextdotjs } from "react-icons/si";
+import { TbBrandVscode, TbDatabase } from "react-icons/tb";
+
+export default function SkillsPage() {
+  type Skill = { name: string; icon: RIIconType | string; color: string };
+  type Group = { name: string; radius: number; skills: Skill[] };
+
+  const [hovered, setHovered] = useState<string | null>(null);
+  const [active, setActive] = useState(0);
+
+  const groups: Group[] = useMemo(
+    () => [
+      {
+        name: "Languages",
+        radius: 180,
+        skills: [
+          { name: "C", icon: SiC, color: "#A8B9CC" },
+          { name: "C++", icon: SiCplusplus, color: "#00599C" },
+          { name: "Python", icon: SiPython, color: "#3776AB" },
+          { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+          { name: "TypeScript", icon: SiTypescript, color: "#3178C6" },
+          { name: "SQL", icon: TbDatabase, color: "#3B82F6" },
+        ],
+      },
+      {
+        name: "Frontend",
+        radius: 230,
+        skills: [
+          { name: "JavaScript", icon: SiJavascript, color: "#F7DF1E" },
+          { name: "React", icon: SiReact, color: "#61DAFB" },
+          { name: "Next.js", icon: SiNextdotjs, color: "#000000" },
+          { name: "HTML5", icon: SiHtml5, color: "#E34F26" },
+          { name: "CSS3", icon: SiCss3, color: "#1572B6" },
+          { name: "Tailwind CSS", icon: SiTailwindcss, color: "#38BDF8" },
+          { name: "Framer Motion", icon: SiFramer, color: "#0055FF" },
+          { name: "jQuery", icon: SiJquery, color: "#0769AD" },
+        ],
+      },
+      {
+        name: "Backend",
+        radius: 280,
+        skills: [
+          { name: "Node.js", icon: SiNodedotjs, color: "#68A063" },
+          { name: "Express.js", icon: SiExpress, color: "#FFFFFF" },
+          { name: "Flask", icon: SiFlask, color: "#FFFFFF" },
+          { name: "REST APIs", icon: SiSwagger, color: "#85EA2D" },
+          { name: "JWT Auth", icon: SiJsonwebtokens, color: "#000000" },
+        ],
+      },
+      {
+        name: "Full Stack",
+        radius: 320,
+        skills: [
+          { name: "MERN", icon: SiReact, color: "#61DAFB" },
+          { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+          { name: "Express.js", icon: SiExpress, color: "#FFFFFF" },
+          { name: "React", icon: SiReact, color: "#61DAFB" },
+          { name: "Node.js", icon: SiNodedotjs, color: "#68A063" },
+        ],
+      },
+      {
+        name: "Databases",
+        radius: 360,
+        skills: [
+          { name: "MongoDB", icon: SiMongodb, color: "#47A248" },
+          { name: "SQL", icon: TbDatabase, color: "#3B82F6" },
+        ],
+      },
+      {
+        name: "Machine Learning",
+        radius: 400,
+        skills: [
+          { name: "TensorFlow", icon: SiTensorflow, color: "#FF6F00" },
+          { name: "MediaPipe", icon: SiMediapipe, color: "#00B3FF" },
+          { name: "Scikit-learn", icon: SiScikitlearn, color: "#F7931E" },
+          { name: "NumPy", icon: SiNumpy, color: "#013243" },
+          { name: "Pandas", icon: SiPandas, color: "#150458" },
+        ],
+      },
+      {
+        name: "Tools & Platforms",
+        radius: 440,
+        skills: [
+          { name: "Git", icon: SiGit, color: "#F05032" },
+          { name: "GitHub", icon: SiGithub, color: "#181717" },
+          { name: "VS Code", icon: TbBrandVscode, color: "#007ACC" },
+          { name: "Linux", icon: SiLinux, color: "#FCC624" },
+          { name: "Postman", icon: SiPostman, color: "#FF6C37" },
+          { name: "Docker", icon: SiDocker, color: "#2496ED" },
+          { name: "AWS", icon: FaAws, color: "#FF9900" },
+        ],
+      },
+    ],
+    []
+  );
+
+  useEffect(() => {
+    const id = setInterval(
+      () => setActive((p) => (p + 1) % groups.length),
+      5000
+    );
+    return () => clearInterval(id);
+  }, [groups.length]);
+
+  const center = groups[active];
+
+  return (
+    <section
+      id="skills"
+      className="min-h-screen bg-cosmic pt-20 pb-16 px-4 md:px-6"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* About Me Section */}
+        <section
+          id="about-me"
+          className="py-12 md:py-20 px-4 md:px-6 max-w-7xl mx-auto"
+        >
+          {/* About Me section removed as requested */}
+        </section>
+
+        <h1 className="text-3xl md:text-5xl lg:text-7xl font-bold text-gradient-warm text-center mb-8">
+          Skills & Expertise
+        </h1>
+
+        <div className="flex justify-center mb-6">
+          <div className="glass-warm rounded-3xl p-3 md:p-5 inline-flex flex-wrap gap-3 justify-center border border-warm-primary border-opacity-20">
+            {groups.map((g, i) => (
+              <button
+                key={g.name}
+                onClick={() => setActive(i)}
+                className={`px-4 md:px-7 py-3 md:py-4 rounded-2xl font-semibold transition-all duration-400 text-sm md:text-base ${
+                  active === i
+                    ? "bg-gradient-to-r from-warm-primary to-warm-secondary text-white shadow-xl"
+                    : "text-warm-secondary hover:text-white hover:bg-gradient-to-r hover:from-warm-primary/50 hover:to-warm-secondary/50"
+                }`}
+              >
+                {g.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative w-full max-w-2xl md:max-w-3xl mx-auto aspect-square">
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="relative">
+              <div className="w-20 h-20 md:w-28 md:h-28 glass-warm rounded-full flex items-center justify-center border-2 border-warm-primary border-opacity-30 shadow-2xl">
+                <span className="text-sm md:text-lg font-bold text-gradient-warm text-center">
+                  {center.name}
+                </span>
+              </div>
+
+              {center.skills.map((s, idx) => {
+                const count = center.skills.length;
+                const angle = idx * (360 / count) * (Math.PI / 180);
+                const radius = Math.min(center.radius * 0.45, 110);
+                const x = Math.cos(angle) * radius;
+                const y = Math.sin(angle) * radius;
+                const IconComp = s.icon as RIIconType;
+
+                return (
+                  <div
+                    key={s.name}
+                    style={{
+                      position: "absolute",
+                      left: "50%",
+                      top: "50%",
+                      transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
+                    }}
+                    className="group"
+                    onMouseEnter={() => setHovered(s.name)}
+                    onMouseLeave={() => setHovered(null)}
+                  >
+                    <div className="w-12 h-12 md:w-16 md:h-16 glass-warm rounded-2xl md:rounded-3xl flex items-center justify-center group-hover:scale-125 transition-all duration-400 border border-warm-primary border-opacity-20 shadow-lg">
+                      {typeof s.icon === "string" ? (
+                        <span className="text-xl" style={{ color: s.color }}>
+                          {s.icon as string}
+                        </span>
+                      ) : (
+                        <IconComp
+                          className="w-6 h-6 md:w-8 md:h-8"
+                          style={{ color: s.color }}
+                        />
+                      )}
+                    </div>
+
+                    <div
+                      className={`absolute top-full left-1/2 -translate-x-1/2 mt-2 bg-black/80 text-white px-2 py-1 rounded-lg text-xs md:text-sm whitespace-nowrap z-10 transition-opacity duration-200 ${
+                        hovered === s.name ? "opacity-100" : "opacity-0"
+                      }`}
+                    >
+                      {s.name}
+                      <div className="w-2 h-2 bg-black/80 rotate-45 absolute -top-1 left-1/2 -translate-x-1/2" />
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
